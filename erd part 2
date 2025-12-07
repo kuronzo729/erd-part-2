@@ -1,120 +1,117 @@
-title Restaurant Management Data Model
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Restaurant Management ERD">
+    <mxGraphModel dx="1194" dy="839" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- Entities -->
+        <mxCell id="2" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>customers</div>id : string (PK)<br/>name : string<br/>phone : string<br/>email : string<br/>created_at : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFF99;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="220" height="140" as="geometry"/>
+        </mxCell>
 
-// Entities
-customers [icon: user, color: yellow]{
-  id string pk
-  name string
-  phone string
-  email string
-  created_at timestamp
-}
+        <mxCell id="3" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>staff</div>id : string (PK)<br/>name : string<br/>role : string<br/>phone : string<br/>email : string<br/>hire_date : date<br/>salary : decimal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD9B3;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="260" y="20" width="220" height="160" as="geometry"/>
+        </mxCell>
 
-staff [icon: user-check, color: orange]{
-  id string pk
-  name string
-  role string
-  phone string
-  email string
-  hire_date date
-  salary decimal
-}
+        <mxCell id="4" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>tables</div>id : string (PK)<br/>table_number : int<br/>seats : int<br/>location : string<br/>status : string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B7E4C7;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="220" height="140" as="geometry"/>
+        </mxCell>
 
-tables [icon: grid, color: green]{
-  id string pk
-  table_number int
-  seats int
-  location string
-  status string
-}
+        <mxCell id="5" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>reservations</div>id : string (PK)<br/>customer_id : string (FK -> customers.id)<br/>table_id : string (FK -> tables.id)<br/>reservation_time : timestamp<br/>party_size : int<br/>status : string<br/>created_at : timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6D6FF;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="20" y="200" width="320" height="180" as="geometry"/>
+        </mxCell>
 
-reservations [icon: calendar, color: purple]{
-  id string pk
-  customer_id string
-  table_id string
-  reservation_time timestamp
-  party_size int
-  status string
-  created_at timestamp
-}
+        <mxCell id="6" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>orders</div>id : string (PK)<br/>customer_id : string (FK -> customers.id)<br/>staff_id : string (FK -> staff.id)<br/>table_id : string (FK -> tables.id)<br/>order_time : timestamp<br/>total_amount : decimal<br/>status : string<br/>payment_method : string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="380" y="200" width="340" height="200" as="geometry"/>
+        </mxCell>
 
-orders [icon: file-text, color: blue]{
-  id string pk
-  customer_id string
-  staff_id string
-  table_id string
-  order_time timestamp
-  total_amount decimal
-  status string
-  payment_method string
-}
+        <mxCell id="7" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>order_items</div>id : string (PK)<br/>order_id : string (FK -> orders.id)<br/>menu_item_id : string (FK -> menu_items.id)<br/>quantity : int<br/>price : decimal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F3FF;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="760" y="200" width="260" height="140" as="geometry"/>
+        </mxCell>
 
-order_items [icon: list, color: lightblue]{
-  id string pk
-  order_id string
-  menu_item_id string
-  quantity int
-  price decimal
-}
+        <mxCell id="8" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>menu_items</div>id : string (PK)<br/>name : string<br/>description : string<br/>price : decimal<br/>category : string<br/>is_active : bool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD6D6;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="320" height="160" as="geometry"/>
+        </mxCell>
 
-menu_items [icon: coffee, color: red]{
-  id string pk
-  name string
-  description string
-  price decimal
-  category string
-  is_active bool
-}
+        <mxCell id="9" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>ingredients</div>id : string (PK)<br/>name : string<br/>unit : string<br/>current_stock : decimal<br/>reorder_level : decimal<br/>is_active : bool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6FFF0;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="380" y="420" width="320" height="160" as="geometry"/>
+        </mxCell>
 
-ingredients [icon: droplet, color: teal]{
-  id string pk
-  name string
-  unit string
-  current_stock decimal
-  reorder_level decimal
-  is_active bool
-}
+        <mxCell id="10" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>menu_item_ingredients</div>id : string (PK)<br/>menu_item_id : string (FK -> menu_items.id)<br/>ingredient_id : string (FK -> ingredients.id)<br/>quantity : decimal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD6F0;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="760" y="420" width="320" height="140" as="geometry"/>
+        </mxCell>
 
-menu_item_ingredients [icon: layers, color: pink]{
-  id string pk
-  menu_item_id string
-  ingredient_id string
-  quantity decimal
-}
+        <mxCell id="11" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>suppliers</div>id : string (PK)<br/>name : string<br/>contact_name : string<br/>phone : string<br/>email : string<br/>address : string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6D9CC;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="20" y="620" width="320" height="140" as="geometry"/>
+        </mxCell>
 
-suppliers [icon: truck, color: brown]{
-  id string pk
-  name string
-  contact_name string
-  phone string
-  email string
-  address string
-}
+        <mxCell id="12" value="<div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;>inventory_transactions</div>id : string (PK)<br/>ingredient_id : string (FK -> ingredients.id)<br/>supplier_id : string (FK -> suppliers.id)<br/>staff_id : string (FK -> staff.id)<br/>transaction_type : string<br/>quantity : decimal<br/>transaction_date : timestamp<br/>notes : string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDEDED;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="380" y="620" width="460" height="180" as="geometry"/>
+        </mxCell>
 
-inventory_transactions [icon: activity, color: gray]{
-  id string pk
-  ingredient_id string
-  supplier_id string
-  staff_id string
-  transaction_type string // purchase, usage, adjustment
-  quantity decimal
-  transaction_date timestamp
-  notes string
-}
+        <!-- Relationships (edges) -->
+        <!-- reservations.customer_id -> customers.id -->
+        <mxCell id="20" value="customer_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="5" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
 
-// Relationships
-reservations.customer_id > customers.id
-reservations.table_id > tables.id
+        <!-- reservations.table_id -> tables.id -->
+        <mxCell id="21" value="table_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="5" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
 
-orders.customer_id > customers.id
-orders.staff_id > staff.id
-orders.table_id > tables.id
+        <!-- orders.customer_id -> customers.id -->
+        <mxCell id="22" value="customer_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="6" target="2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
 
-order_items.order_id > orders.id
-order_items.menu_item_id > menu_items.id
+        <!-- orders.staff_id -> staff.id -->
+        <mxCell id="23" value="staff_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="6" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
 
-menu_item_ingredients.menu_item_id > menu_items.id
-menu_item_ingredients.ingredient_id > ingredients.id
+        <!-- orders.table_id -> tables.id -->
+        <mxCell id="24" value="table_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="6" target="4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
 
-inventory_transactions.ingredient_id > ingredients.id
-inventory_transactions.supplier_id > suppliers.id
-inventory_transactions.staff_id > staff.id
+        <!-- order_items.order_id -> orders.id -->
+        <mxCell id="25" value="order_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="7" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- order_items.menu_item_id -> menu_items.id -->
+        <mxCell id="26" value="menu_item_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- menu_item_ingredients.menu_item_id -> menu_items.id -->
+        <mxCell id="27" value="menu_item_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="10" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- menu_item_ingredients.ingredient_id -> ingredients.id -->
+        <mxCell id="28" value="ingredient_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="10" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- inventory_transactions.ingredient_id -> ingredients.id -->
+        <mxCell id="29" value="ingredient_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="12" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- inventory_transactions.supplier_id -> suppliers.id -->
+        <mxCell id="30" value="supplier_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="12" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- inventory_transactions.staff_id -> staff.id -->
+        <mxCell id="31" value="staff_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#333333" edge="1" parent="1" source="12" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
