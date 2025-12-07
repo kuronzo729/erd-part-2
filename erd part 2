@@ -1,0 +1,120 @@
+title Restaurant Management Data Model
+
+// Entities
+customers [icon: user, color: yellow]{
+  id string pk
+  name string
+  phone string
+  email string
+  created_at timestamp
+}
+
+staff [icon: user-check, color: orange]{
+  id string pk
+  name string
+  role string
+  phone string
+  email string
+  hire_date date
+  salary decimal
+}
+
+tables [icon: grid, color: green]{
+  id string pk
+  table_number int
+  seats int
+  location string
+  status string
+}
+
+reservations [icon: calendar, color: purple]{
+  id string pk
+  customer_id string
+  table_id string
+  reservation_time timestamp
+  party_size int
+  status string
+  created_at timestamp
+}
+
+orders [icon: file-text, color: blue]{
+  id string pk
+  customer_id string
+  staff_id string
+  table_id string
+  order_time timestamp
+  total_amount decimal
+  status string
+  payment_method string
+}
+
+order_items [icon: list, color: lightblue]{
+  id string pk
+  order_id string
+  menu_item_id string
+  quantity int
+  price decimal
+}
+
+menu_items [icon: coffee, color: red]{
+  id string pk
+  name string
+  description string
+  price decimal
+  category string
+  is_active bool
+}
+
+ingredients [icon: droplet, color: teal]{
+  id string pk
+  name string
+  unit string
+  current_stock decimal
+  reorder_level decimal
+  is_active bool
+}
+
+menu_item_ingredients [icon: layers, color: pink]{
+  id string pk
+  menu_item_id string
+  ingredient_id string
+  quantity decimal
+}
+
+suppliers [icon: truck, color: brown]{
+  id string pk
+  name string
+  contact_name string
+  phone string
+  email string
+  address string
+}
+
+inventory_transactions [icon: activity, color: gray]{
+  id string pk
+  ingredient_id string
+  supplier_id string
+  staff_id string
+  transaction_type string // purchase, usage, adjustment
+  quantity decimal
+  transaction_date timestamp
+  notes string
+}
+
+// Relationships
+reservations.customer_id > customers.id
+reservations.table_id > tables.id
+
+orders.customer_id > customers.id
+orders.staff_id > staff.id
+orders.table_id > tables.id
+
+order_items.order_id > orders.id
+order_items.menu_item_id > menu_items.id
+
+menu_item_ingredients.menu_item_id > menu_items.id
+menu_item_ingredients.ingredient_id > ingredients.id
+
+inventory_transactions.ingredient_id > ingredients.id
+inventory_transactions.supplier_id > suppliers.id
+inventory_transactions.staff_id > staff.id
